@@ -54,7 +54,7 @@ end
 
 The helper picks the player version that matches the installed package, so the `Podfile` does not change when you upgrade.
 
-> Expo projects don't need this step. The `withDotLottie` config plugin adds it to the generated `Podfile` during prebuild. See [Expo Configuration](#expo-configuration).
+> Expo projects don't edit the `Podfile`. List the config plugin in `app.json` and it adds the pod during prebuild. See [Expo Configuration](#expo-configuration).
 
 After installing the package, navigate to the `ios` directory and install the pods:
 
@@ -93,7 +93,7 @@ module.exports = (async () => {
 
 Expo projects must include the native binaries before this library can render animations. We ship a config plugin (`withDotLottie`) so Expo developers can prepare builds with minimal setup. It sets the iOS deployment target, defaults to dynamic frameworks, and adds the iOS player pod to the generated `Podfile`.
 
-1. **Add the plugin** – the package already declares it under the `expo.plugins` field, so it is applied automatically. To customize behaviour, you can reference it explicitly in `app.json`:
+1. **Add the plugin** – list it in `app.json`. Expo does not apply it on its own, and without it `pod install` cannot find the iOS player:
 
    ```json
    {

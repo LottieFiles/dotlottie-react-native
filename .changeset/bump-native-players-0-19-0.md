@@ -8,7 +8,7 @@ feat: update dotlottie-android and dotlottie-ios to `0.19.0`
 
 **iOS: the player pod now comes from its git tag.** CocoaPods trunk stopped accepting new versions on 2 December 2026, so `LottieFiles-dotLottie-iOS` `0.19.0` is not in the central spec repo.
 
-- Expo: nothing to do. The `withDotLottie` config plugin adds the pod during prebuild.
+- Expo: `@lottiefiles/dotlottie-react-native/plugin` must be listed under `plugins` in `app.json`. It adds the pod during prebuild. Without it, `pod install` fails.
 - Other React Native apps: load the helper in your `Podfile` and call `use_dotlottie_ios!` inside the app target, as shown in the README's Pod Installation section. Without it, `pod install` fails with "could not find compatible versions for pod LottieFiles-dotLottie-iOS".
 - An existing `Podfile.lock` pins `0.18.0` from trunk. Run `pod update LottieFiles-dotLottie-iOS` once.
 
