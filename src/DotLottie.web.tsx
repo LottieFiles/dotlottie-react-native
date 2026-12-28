@@ -37,7 +37,6 @@ export type Dotlottie = {
   stateMachineSetStringInput: (key: string, value: string) => boolean;
   stateMachineSetBooleanInput: (key: string, value: boolean) => boolean;
   stateMachineSetSeed: (seed: number) => void;
-  stateMachineOverrideState: (state: string, immediate?: boolean) => void;
   stateMachineResetInput: (key: string) => void;
   resize: (width: number, height: number) => void;
   setSegment: (start: number, end: number) => void;
@@ -459,12 +458,6 @@ export const DotLottie = forwardRef(
       },
       stateMachineSetSeed: (seed: number) => {
         dotLottieRef.current?.stateMachineSetSeed(seed);
-      },
-      stateMachineOverrideState: (
-        state: string,
-        immediate: boolean = false
-      ) => {
-        dotLottieRef.current?.stateMachineOverrideState(state, immediate);
       },
       stateMachineResetInput: (key: string) => {
         dotLottieRef.current?.stateMachineResetInput(key);

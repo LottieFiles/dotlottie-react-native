@@ -7,7 +7,7 @@ PODS:
     - fmt
     - glog
     - hermes-engine
-    - LottieFiles-dotLottie-iOS (~> 0.18.0)
+    - LottieFiles-dotLottie-iOS (~> 0.19.0)
     - RCT-Folly
     - RCT-Folly/Fabric
     - RCTRequired
@@ -37,7 +37,7 @@ PODS:
   - hermes-engine (0.81.4):
     - hermes-engine/Pre-built (= 0.81.4)
   - hermes-engine/Pre-built (0.81.4)
-  - LottieFiles-dotLottie-iOS (0.18.0)
+  - LottieFiles-dotLottie-iOS (0.19.0)
   - RCT-Folly (2024.11.18.00):
     - boost
     - DoubleConversion
@@ -2295,6 +2295,7 @@ DEPENDENCIES:
   - fmt (from `../node_modules/react-native/third-party-podspecs/fmt.podspec`)
   - glog (from `../node_modules/react-native/third-party-podspecs/glog.podspec`)
   - hermes-engine (from `../node_modules/react-native/sdks/hermes-engine/hermes-engine.podspec`)
+  - LottieFiles-dotLottie-iOS (from `https://github.com/LottieFiles/dotlottie-ios.git`, tag `v0.19.0`)
   - RCT-Folly (from `../node_modules/react-native/third-party-podspecs/RCT-Folly.podspec`)
   - RCTDeprecation (from `../node_modules/react-native/ReactApple/Libraries/RCTFoundation/RCTDeprecation`)
   - RCTRequired (from `../node_modules/react-native/Libraries/Required`)
@@ -2364,7 +2365,6 @@ DEPENDENCIES:
 
 SPEC REPOS:
   trunk:
-    - LottieFiles-dotLottie-iOS
     - SocketRocket
 
 EXTERNAL SOURCES:
@@ -2385,6 +2385,9 @@ EXTERNAL SOURCES:
   hermes-engine:
     :podspec: "../node_modules/react-native/sdks/hermes-engine/hermes-engine.podspec"
     :tag: hermes-2025-07-07-RNv0.81.0-e0fc67142ec0763c6b6153ca2bf96df815539782
+  LottieFiles-dotLottie-iOS:
+    :git: https://github.com/LottieFiles/dotlottie-ios.git
+    :tag: v0.19.0
   RCT-Folly:
     :podspec: "../node_modules/react-native/third-party-podspecs/RCT-Folly.podspec"
   RCTDeprecation:
@@ -2514,16 +2517,21 @@ EXTERNAL SOURCES:
   Yoga:
     :path: "../node_modules/react-native/ReactCommon/yoga"
 
+CHECKOUT OPTIONS:
+  LottieFiles-dotLottie-iOS:
+    :git: https://github.com/LottieFiles/dotlottie-ios.git
+    :tag: v0.19.0
+
 SPEC CHECKSUMS:
   boost: 7e761d76ca2ce687f7cc98e698152abd03a18f90
-  dotlottie-react-native: b5f2d269d40b234c4753a37730f24113bd23def8
+  dotlottie-react-native: f9238b2eb6b24430985b1173989294b5fcf66a64
   DoubleConversion: cb417026b2400c8f53ae97020b2be961b59470cb
   fast_float: b32c788ed9c6a8c584d114d0047beda9664e7cc6
   FBLazyVector: 941bef1c8eeabd9fe1f501e30a5220beee913886
   fmt: a40bb5bd0294ea969aaaba240a927bd33d878cdd
   glog: 5683914934d5b6e4240e497e0f4a3b42d1854183
   hermes-engine: 35c763d57c9832d0eef764316ca1c4d043581394
-  LottieFiles-dotLottie-iOS: fc6b2dc61bd942a9a5e018bed39399871f88a728
+  LottieFiles-dotLottie-iOS: 56a77dbe3038c2d1900c296144697707a8de27fe
   RCT-Folly: 846fda9475e61ec7bcbf8a3fe81edfcaeb090669
   RCTDeprecation: c0ed3249a97243002615517dff789bf4666cf585
   RCTRequired: 58719f5124f9267b5f9649c08bf23d9aea845b23
@@ -2590,6 +2598,6 @@ SPEC CHECKSUMS:
   SocketRocket: d4aabe649be1e368d1318fdf28a022d714d65748
   Yoga: a3ed390a19db0459bd6839823a6ac6d9c6db198d
 
-PODFILE CHECKSUM: c74baa45f037db4f63ee1a6782fc9e3a42debd39
+PODFILE CHECKSUM: 2e7d398288e87079271c3609358b34fa552902bf
 
 COCOAPODS: 1.16.2

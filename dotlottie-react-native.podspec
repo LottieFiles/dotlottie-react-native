@@ -1,4 +1,5 @@
 require "json"
+require_relative "scripts/dotlottie_pods"
 
 package = JSON.parse(File.read(File.join(__dir__, "package.json")))
 folly_compiler_flags = '-DFOLLY_NO_CONFIG -DFOLLY_MOBILE=1 -DFOLLY_USE_LIBCPP=1 -Wno-comma -Wno-shorten-64-to-32'
@@ -16,7 +17,7 @@ Pod::Spec.new do |s|
 
   s.source_files = "ios/**/*.{h,m,mm,swift}"
 
-  s.dependency 'LottieFiles-dotLottie-iOS', '~> 0.18.0'
+  s.dependency 'LottieFiles-dotLottie-iOS', "~> #{DOTLOTTIE_IOS_VERSION}"
 
   s.swift_version = '5.0'
 

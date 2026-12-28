@@ -18,7 +18,9 @@
       }
     },
     "./plugin": "./plugins/withDotLottie.js",
-    "./plugins/withDotLottie": "./plugins/withDotLottie.js"
+    "./plugins/withDotLottie": "./plugins/withDotLottie.js",
+    "./scripts/dotlottie_pods.rb": "./scripts/dotlottie_pods.rb",
+    "./package.json": "./package.json"
   },
   "files": [
     "src",
@@ -26,6 +28,7 @@
     "android",
     "ios",
     "plugins",
+    "scripts",
     "cpp",
     "*.podspec",
     "!ios/build",

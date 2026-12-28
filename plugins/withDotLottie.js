@@ -1,18 +1,76 @@
 const {
   createRunOncePlugin,
+  withPodfile,
   withPodfileProperties,
+  WarningAggregator,
 } = require('@expo/config-plugins');
+const {
+  mergeContents,
+} = require('@expo/config-plugins/build/utils/generateCode');
+const { createRequire } = require('module');
+const path = require('path');
 const pkg = require('../package.json');
 
 /**
- * Expo config plugin scaffold for @lottiefiles/dotlottie-react-native.
+ * Expo config plugin for @lottiefiles/dotlottie-react-native.
  *
- * The plugin is currently a no-op placeholder so we can layer in native
- * configuration (Gradle / Podfile tweaks) without changing consumer setups.
- * Exported via createRunOncePlugin to avoid applying the same modifications
- * multiple times during prebuild.
+ * Sets the iOS deployment target and framework linkage the player needs, and
+ * adds the dotLottie iOS pod to the generated Podfile. Exported via
+ * createRunOncePlugin to avoid applying the same modifications multiple times
+ * during prebuild.
  */
 const MIN_IOS_DEPLOYMENT_TARGET = '15.4';
+
+// CocoaPods trunk no longer accepts new versions, so the iOS player is added
+// from its git tag by scripts/dotlottie_pods.rb. The Podfile finds that script
+// through Node, the way it finds React Native's own. When the package cannot
+// be resolved by name from the app (this repository's expo-example), it falls
+// back to the path relative to the iOS project.
+const podsScriptPath = (platformProjectRoot) => {
+  try {
+    createRequire(path.join(platformProjectRoot, 'Podfile')).resolve(
+      `${pkg.name}/package.json`
+    );
+
+    return `File.join(File.dirname(\`node --print "require.resolve('${pkg.name}/package.json')"\`), 'scripts/dotlottie_pods')`;
+  } catch {
+    const relativePath = path
+      .relative(
+        platformProjectRoot,
+        path.join(__dirname, '..', 'scripts', 'dotlottie_pods')
+      )
+      .split(path.sep)
+      .join('/');
+
+    return `File.join(__dir__, '${relativePath}')`;
+  }
+};
+
+const withDotLottiePod = (config) =>
+  withPodfile(config, (podfileConfig) => {
+    const { platformProjectRoot } = podfileConfig.modRequest;
+
+    try {
+      podfileConfig.modResults.contents = mergeContents({
+        tag: 'dotlottie-react-native',
+        src: podfileConfig.modResults.contents,
+        newSrc: [
+          `  require ${podsScriptPath(platformProjectRoot)}`,
+          '  use_dotlottie_ios!',
+        ].join('\n'),
+        anchor: /^target\s.+\sdo\s*$/,
+        offset: 1,
+        comment: '#',
+      }).contents;
+    } catch (error) {
+      WarningAggregator.addWarningIOS(
+        pkg.name,
+        `Could not add the dotLottie iOS pod to the Podfile (${error.message}). Call use_dotlottie_ios! in the app target yourself; see the README.`
+      );
+    }
+
+    return podfileConfig;
+  });
 
 const versionToTuple = (value) =>
   (value ?? '')
@@ -50,6 +108,8 @@ const withDotLottie = (config) => {
   }
 
   config.ios = iosConfig;
+
+  config = withDotLottiePod(config);
 
   return withPodfileProperties(config, (podfileConfig) => {
     const currentTarget = podfileConfig.modResults['ios.deploymentTarget'];

@@ -498,12 +498,6 @@ class DotlottieReactNativeViewManager: RCTViewManager {
     }
   }
 
-  @objc func stateMachineOverrideState(_ node:NSNumber, state: NSString, immediate: Bool) {
-    withDotlottieView(node) { view in
-      _ = view._animation?.stateMachineOverrideCurrentState(String(state), immediate: immediate)
-    }
-  }
-
   @objc func stateMachineResetInput(_ node:NSNumber, key: NSString) {
     withDotlottieView(node) { view in
       _ = view._animation?.stateMachineResetInput(key: String(key))

@@ -5,6 +5,8 @@ require Pod::Executable.execute_command('node', ['-p',
     {paths: [process.argv[1]]},
   )', __dir__]).strip
 
+require_relative '../../scripts/dotlottie_pods'
+
 platform :ios, '15.4'
 prepare_react_native_project!
 
@@ -16,6 +18,7 @@ end
 
 target 'example' do
   config = use_native_modules!
+  use_dotlottie_ios!
   new_arch_enabled = ENV['RCT_NEW_ARCH_ENABLED'] == '1'
   fabric_enabled = new_arch_enabled
   hermes_enabled = use_hermes()
