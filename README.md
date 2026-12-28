@@ -35,11 +35,38 @@ To support iOS 15.4, ensure your `Podfile` specifies the platform version:
 platform :ios, '15.4'
 ```
 
+The iOS player, `LottieFiles-dotLottie-iOS`, is installed from its git tag, because CocoaPods trunk no longer accepts new versions. Load the helper this package ships and call it inside your app target:
+
+```ruby
+require Pod::Executable.execute_command('node', ['-p',
+  'require.resolve(
+    "@lottiefiles/dotlottie-react-native/scripts/dotlottie_pods.rb",
+    {paths: [process.argv[1]]},
+  )', __dir__]).strip
+
+target 'YourApp' do
+  config = use_native_modules!
+  use_dotlottie_ios!
+
+  # ...
+end
+```
+
+The helper picks the player version that matches the installed package, so the `Podfile` does not change when you upgrade.
+
+> Expo projects don't need this step. The `withDotLottie` config plugin adds it to the generated `Podfile` during prebuild. See [Expo Configuration](#expo-configuration).
+
 After installing the package, navigate to the `ios` directory and install the pods:
 
 ```sh
 cd ios
 pod install
+```
+
+If `pod install` reports that it cannot find a compatible version of `LottieFiles-dotLottie-iOS`, your `Podfile.lock` still pins a version from trunk. Update it once:
+
+```sh
+pod update LottieFiles-dotLottie-iOS
 ```
 
 ### Metro Configuration
@@ -64,7 +91,7 @@ module.exports = (async () => {
 
 ### Expo Configuration
 
-Expo projects must include the native binaries before this library can render animations. We ship a config plugin scaffold (`withDotLottie`) so Expo developers can prepare builds with minimal setup.
+Expo projects must include the native binaries before this library can render animations. We ship a config plugin (`withDotLottie`) so Expo developers can prepare builds with minimal setup. It sets the iOS deployment target, defaults to dynamic frameworks, and adds the iOS player pod to the generated `Podfile`.
 
 1. **Add the plugin** – the package already declares it under the `expo.plugins` field, so it is applied automatically. To customize behaviour, you can reference it explicitly in `app.json`:
 
@@ -249,7 +276,6 @@ ref.current?.play();
 | `stateMachineSetBooleanInput(key: string, value: boolean)` | Sets a boolean input value in the state machine. |
 | `stateMachineLoadData(data: string)`                       | Loads a state machine from its JSON definition.  |
 | `stateMachineSetSeed(seed: number)`                        | Seeds the state machine's random transitions.    |
-| `stateMachineOverrideState(state: string, immediate?: boolean)` | Moves the state machine to the given state. |
 | `stateMachineResetInput(key: string)`                      | Resets an input to its initial value.            |
 | `setLoopCount(count: number)`                              | Sets how many times to loop (`0` = forever).     |
 | `setUseFrameInterpolation(value: boolean)`                 | Turns frame interpolation on or off.             |
