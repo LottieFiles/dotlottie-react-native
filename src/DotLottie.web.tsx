@@ -636,7 +636,7 @@ export const DotLottie = forwardRef(
 
     // Parse source to get the URL
     const parsedSource = parseSource(source);
-    const src = parsedSource || (typeof source === 'string' ? source : '');
+    const src = parsedSource || '';
 
     // Convert React Native style to CSS properties
     const canvasStyle: CSSProperties = {
